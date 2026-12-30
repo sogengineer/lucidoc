@@ -94,7 +94,7 @@ gh skill install nanaism/yomiyasu yomiyasu --agent codex
 
 ## 必要なときだけ使う併用スキル: proofsniff
 
-[proofsniff](https://github.com/sogengineer/proofsniff) は、処理の順序の組み合わせを機械で総当たりし、設計の穴を反例として出すスキルです。`feature-design-doc` は、複数の実行が同じ資源を取り合うなど、順序の違いでデータの欠損や二重実行が起こりうる設計のときだけ、使うかどうかを質問します。導入していなければ、「順序の総当たりは未実施」と設計書に書いて進みます。
+[proofsniff](https://github.com/sogengineer/proofsniff) は、処理の順序の組み合わせを機械で総当たりし、設計の穴を反例として出すスキルです。`feature-design-doc` は、複数の実行が同じ資源を取り合うなど、順序の違いでデータの欠損や二重実行が起こりうる設計のときだけ、使うかどうかを質問します。そのような設計で proofsniff や Docker が使えないときは、質問せず「順序の総当たりは未実施」と設計書に書いて進みます。
 
 ## ライセンス
 
