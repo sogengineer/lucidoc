@@ -92,6 +92,10 @@ gh skill install nanaism/yomiyasu yomiyasu --agent codex
 
 導入方法によってスキル名が変わります。Claude Code のプラグインでは `yomiyasu:yomiyasu`、それ以外（Codex など）では `yomiyasu` です。lucidoc はどちらの名前でも呼べるように書いてあります。ほかの導入方法は yomiyasu の README を参照してください。
 
+## 必要なときだけ使う併用スキル: proofsniff
+
+[proofsniff](https://github.com/sogengineer/proofsniff) は、処理の順序の組み合わせを機械で総当たりし、設計の穴を反例として出すスキルです。`feature-design-doc` は、複数の実行が同じ資源を取り合うなど、順序の違いでデータの欠損や二重実行が起こりうる設計のときだけ、使うかどうかを質問します。導入していなければ、「順序の総当たりは未実施」と設計書に書いて進みます。
+
 ## ライセンス
 
 [MIT License](./LICENSE) © 2026 sogengineer
