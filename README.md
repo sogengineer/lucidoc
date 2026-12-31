@@ -26,7 +26,7 @@ lucidoc/
     │   └── references/            # 実行時に Read する詳細資料
     │       ├── explanation-patterns.md  # 章・パラグラフの中身の組み方（伝わる説明の型）
     │       ├── sentence-refinement.md   # 文の推敲・図表化の基準と実例
-    │       └── common-failures.md       # よくある失敗チェックリスト（白箱ルーブリック兼用）
+    │       └── yomiyasu-polish.md       # yomiyasu で日本語を推敲する手順（3スキル共通）
     ├── doc-review-fix/            # レビュー＆自動修正（1パス）
     │   └── SKILL.md
     ├── doc-review-fix-loop/       # 収束までループ（clear-document-writing の Step 6 の実体）
@@ -35,26 +35,9 @@ lucidoc/
         └── SKILL.md
 ```
 
-> `clear-document-writing` の Step 6 は `doc-review-fix-loop` に委譲します。作成からレビュー修正まで一貫させたい場合は、この3つ（`clear-document-writing` / `doc-review-fix` / `doc-review-fix-loop`）をまとめて配置してください。レビュー修正だけ単独で使うこともできます。
+## 導入する
 
-利用するには、使いたいスキルのディレクトリを自分のプロジェクトの `.claude/skills/`（または `~/.claude/skills/`）配下にコピーします:
-
-```bash
-# 単体で使う場合（例: レビュー修正1パスだけ）
-cp -r lucidoc/skills/doc-review-fix /path/to/your-project/.claude/skills/
-
-# 作成からレビュー修正まで一貫させる場合（推奨: 3スキルをまとめて配置）
-cp -r lucidoc/skills/clear-document-writing \
-      lucidoc/skills/doc-review-fix \
-      lucidoc/skills/doc-review-fix-loop \
-      /path/to/your-project/.claude/skills/
-```
-
-配置後、Claude Code で `/clear-document-writing` のように呼び出せます（または「ドキュメントを書いて」等のトリガーで自動起動）。
-
-## プラグインとして導入する
-
-このリポジトリは Claude Code プラグインとしても配布しています（`.claude-plugin/plugin.json` と `.claude-plugin/marketplace.json` を同梱）。個別のスキルをコピーする代わりに、まとめて導入・更新できます。
+4つのスキルは互いの手順と資料を参照します。1つだけをコピーすると参照先が見つからないため、プラグインとしてまとめて導入してください。
 
 ```bash
 # 1. マーケットプレイスを登録（初回のみ）
@@ -64,7 +47,13 @@ cp -r lucidoc/skills/clear-document-writing \
 /plugin install lucidoc@lucidoc
 ```
 
-インストール後、各スキルは `lucidoc` 名前空間付きで呼び出せます（トリガー文言での自動起動も有効）:
+プラグインを使わない場合は、`skills/` 配下の4つのディレクトリをすべて、自分のプロジェクトの `.claude/skills/`（または `~/.claude/skills/`）にコピーします。
+
+```bash
+cp -r lucidoc/skills/* /path/to/your-project/.claude/skills/
+```
+
+「ドキュメントを書いて」などの依頼で自動で起動します。プラグインとして導入した場合は、`lucidoc` 名前空間付きで呼び出せます:
 
 ```
 /lucidoc:clear-document-writing
@@ -102,6 +91,10 @@ gh skill install nanaism/yomiyasu yomiyasu --agent codex
 ```
 
 導入方法によってスキル名が変わります。Claude Code のプラグインでは `yomiyasu:yomiyasu`、それ以外（Codex など）では `yomiyasu` です。lucidoc はどちらの名前でも呼べるように書いてあります。ほかの導入方法は yomiyasu の README を参照してください。
+
+## 必要なときだけ使う併用スキル: proofsniff
+
+[proofsniff](https://github.com/sogengineer/proofsniff) は、処理の順序の組み合わせを機械で総当たりし、設計の穴を反例として出すスキルです。`feature-design-doc` は、複数の実行が同じ資源を取り合うなど、順序の違いでデータの欠損や二重実行が起こりうる設計のときだけ、使うかどうかを質問します。そのような設計で proofsniff や Docker が使えないときは、質問せず「順序の総当たりは未実施」と設計書に書いて進みます。
 
 ## ライセンス
 
